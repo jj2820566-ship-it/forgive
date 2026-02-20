@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>One Last Chance ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #1a1a1a, #330000);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding-top: 80px;
+}
+
+h1 {
+    color: #ff4d4d;
+    font-size: 36px;
+}
+
+p {
+    width: 85%;
+    margin: 20px auto;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    height: 300px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff1a1a;
+    color: white;
+    left: 35%;
+    transform: scale(1);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff1a1a;
+    left: 55%;
+    transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>I Know I Hurt You… 💔</h1>
+
+    <p>
+        I cheated and broke the heart that loved me the most.
+        You trusted me completely, and I failed you.
+        I have no excuses — only regret.
+    </p>
+
+    <p>
+        I now realize you left everything for me,
+        and I spoiled something pure.
+        If there is even 1% space left in your heart,
+        please let me prove I can be better.
+    </p>
+
+    <h2>Will You Forgive Me? 💍</h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="forgive()">Yes ❤️</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<script>
+var yesBtn = document.getElementById("yesBtn");
+var noBtn = document.getElementById("noBtn");
+var yesScale = 1;
+var noScale = 1;
+
+function forgive() {
+    document.getElementById("bgMusic").play();
+    alert("Thank you for giving me one last chance ❤️ I promise to prove it with actions.");
+}
+
+function moveButton() {
+    var x = Math.random() * (window.innerWidth - 120);
+    var y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // Shrink NO button
+    noScale -= 0.1;
+    if (noScale < 0.3) noScale = 0.3;
+    noBtn.style.transform = "scale(" + noScale + ")";
+
+    // Grow YES button
+    yesScale += 0.1;
+    yesBtn.style.transform = "scale(" + yesScale + ")";
+}
+
+// Desktop
+noBtn.addEventListener("mouseover", moveButton);
+
+// Mobile
+noBtn.addEventListener("touchstart", moveButton);
+</script>
+
+</body>
+</html>
